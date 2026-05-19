@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { personDescription, personJsonLd } from '../data/person.js';
+---
+<Base title="About — Jorg Sowa" description={personDescription} ogType="profile" jsonLd={personJsonLd}>
+  <p class="section-label">About</p>
+  <article>
+    <h1>Jorg Sowa</h1>
+
+    <p>I'm a software engineer in Zürich, in the software industry since 2010. I work
+    on backend and platform systems and pick up whatever language the problem needs,
+    mostly Go, Rust, C and PHP. Outside of day-to-day work I'm most interested in
+    compilers, static analysis, software architecture and application security.</p>
+
+    <p>In open source, I co-maintain the
+    <a href="https://github.com/php/php-src/commit/8a98a27a1">session extension</a> in
+    <a href="/projects/php-src">php-src</a> and wrote the
+    <a href="https://wiki.php.net/rfc/session_security_defaults">session security defaults</a>
+    and <a href="https://wiki.php.net/rfc/new_rounding_modes_to_round_function">rounding modes</a>
+    RFCs. I also contribute to open source projects in the security and PHP
+    ecosystems.</p>
+
+    <p>I build static and security analysis tools in Rust: <a href="/projects/mir">mir</a>, a static
+    analyzer; <a href="/projects/php-lsp">php-lsp</a>, a language server; and
+    <a href="/projects/rust-php-parser">rust-php-parser</a>, the parser both use. I also
+    contribute to Psalm, PHPStan, Rector and <a href="/projects/various">other projects</a>.</p>
+
+    <p>I also take on code, architecture and infrastructure reviews; see
+    <a href="/hire">how to work with me</a>.</p>
+
+    <p>Contact: <a href="mailto:jorg.sowa@gmail.com">jorg.sowa@gmail.com</a> or
+    <a href="https://github.com/jorgsowa" rel="me">GitHub</a>.</p>
+  </article>
+</Base>

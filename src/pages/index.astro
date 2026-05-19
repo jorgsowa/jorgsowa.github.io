@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { personDescription, personJsonLd } from '../data/person.js';
+
+const posts = await getCollection('posts');
+posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+function isoDate(date: Date) {
+  return date.toISOString().split('T')[0];
+}
+---
+<Base title="Jorg Sowa — Software Engineer" description={personDescription} jsonLd={personJsonLd}>
+  <section class="intro">
+    <h1>Hey, I'm Jorg.</h1>
+    <p>I'm a software engineer in Zürich, writing software since 2010. I work on backend and platform systems, developer tooling and application security, mostly in Go, Rust, C and PHP. Here I write about what I'm building and what I learn along the way. <a href="/about">More about me →</a></p>
+  </section>
+
+  <p class="section-label">Writing</p>
+  <ul class="post-list">
+    {posts.map(post => (
+      <li>
+        <a href={`/posts/${post.slug}`} class="post-link">
+          <span class="post-title">{post.data.title}</span>
+          <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .intro {
+    margin-bottom: 3.5rem;
+  }
+
+  .intro h1 {
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0 0 1.25rem;
+  }
+
+  .intro p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink);
+    margin: 0 0 0.9rem;
+  }
+
+  .intro a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  .intro a:hover {
+    color: var(--accent);
+  }
+</style>
