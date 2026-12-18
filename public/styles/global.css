@@ -676,6 +676,138 @@ article figure.chart {
   }
 }
 
+/* ── Wide figures and comparison tables ───────────── */
+
+/* Breaks out of the 700px column, centered, never wider than the layout padding */
+article figure.wide {
+  --wide: min(1180px, calc(100vw - 3.5rem));
+  width: var(--wide);
+  margin: 2.5rem 0 2.5rem calc((100% - var(--wide)) / 2);
+}
+
+.matrix-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.4rem;
+  margin: 0 0 1.1rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--ink-mid);
+}
+
+.matrix-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.matrix-scroll { overflow-x: auto; }
+
+article table.matrix {
+  min-width: 980px;
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+article .matrix th,
+article .matrix td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: none;
+  vertical-align: top;
+}
+
+article .matrix tr > :first-child { padding-left: 0; }
+article .matrix tr > :last-child { padding-right: 0; }
+
+article .matrix thead th {
+  padding-top: 0;
+  padding-bottom: 0.65rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+}
+
+article .matrix td.ci { white-space: nowrap; }
+
+/* "tests / C" pair: fixed-width halves so the slashes line up down the column */
+.matrix .pair {
+  display: inline-grid;
+  grid-template-columns: 2.4ch 1.6em 5ch;
+  white-space: nowrap;
+}
+
+article .matrix .pair-head { white-space: nowrap; }
+.matrix .pair > :first-child { text-align: right; }
+.matrix .pair .sep { text-align: center; color: var(--ink-dim); }
+article .matrix td.down { min-width: 9rem; }
+article .matrix td.issue { min-width: 15rem; }
+
+article .matrix .ci .tier {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: -0.15em 0.55rem 0 0;
+  vertical-align: middle;
+}
+
+article .matrix tbody { border-top: 1px solid var(--rule); }
+article .matrix tbody tr:first-child > * { padding-top: 0.75rem; }
+article .matrix tbody tr:last-child > * { padding-bottom: 0.75rem; }
+
+article .matrix tbody th {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+article .matrix td:nth-child(2) { color: var(--ink); white-space: nowrap; }
+article .matrix .num { text-align: right; }
+article .matrix td.num { white-space: nowrap; }
+article .matrix .dim { color: var(--ink-dim); }
+article .matrix .issue { color: var(--ink); }
+
+.matrix .issue::before,
+.matrix-legend .issue::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  vertical-align: 2px;
+  background: var(--accent);
+}
+
+.matrix-legend .issue::before { margin-right: 0; }
+
+.tier {
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.tier.t1 { background: var(--accent); color: var(--bg); }
+.tier.t2 { background: color-mix(in srgb, var(--accent) 50%, var(--bg)); color: var(--ink); }
+.tier.t3 { background: color-mix(in srgb, var(--accent) 20%, var(--bg)); color: var(--ink); }
+.tier.t4 { box-shadow: inset 0 0 0 1px var(--ink-dim); color: var(--ink-mid); }
+
+article figure.wide figcaption {
+  max-width: 700px;
+  margin: 1rem 0 0;
+  text-align: left;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+
 /* ── Work list (projects / contributions) ─────────── */
 
 .work-list {
