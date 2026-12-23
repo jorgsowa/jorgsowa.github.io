@@ -548,11 +548,20 @@ article figure.chart {
   margin: 2.25rem 0;
   --series-1: #2a78d6;
   --series-2: #eb6834;
+  --sev-low: #519ced;
+  --sev-medium: #257de0;
+  --sev-high: #1b64be;
+  --sev-critical: #0e3d7e;
 }
 
+/* Severity steps away from the surface: darker on light, lighter on dark */
 [data-theme="dark"] article figure.chart {
   --series-1: #3987e5;
   --series-2: #d95926;
+  --sev-low: #1757ac;
+  --sev-medium: #257de0;
+  --sev-high: #6aabf1;
+  --sev-critical: #b6d5f8;
 }
 
 .chart-legend {
@@ -627,6 +636,69 @@ article figure.chart {
   background: var(--accent);
 }
 
+figure.chart.names .chart-row { grid-template-columns: 11.5rem 1fr 4rem; }
+
+/* ── Column charts (yearly series in posts) ───────── */
+
+.cols,
+.cols-axis {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.cols {
+  height: 11rem;
+  margin-top: 1.4rem;
+  border-bottom: 1px solid var(--ink-dim);
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+}
+
+.col-bar {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 24px;
+  min-height: 1px;
+  border-radius: 4px 4px 0 0;
+  background: var(--series-1);
+}
+
+.col.now .col-bar { background: var(--series-2); }
+.col:hover .col-bar { filter: brightness(1.15); }
+
+/* Labels may be wider than a thin column; centered flex lets them overflow both ways */
+.col-value,
+.cols-axis span {
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.col-value {
+  flex-shrink: 0;
+  margin-bottom: 3px;
+  color: var(--ink);
+}
+
+/* The last column's label grows rightward, past the plot, so it never covers a taller neighbor */
+.col:last-child .col-value { justify-content: flex-start; }
+
+.cols-axis {
+  margin: 0.35rem 0 0.9rem;
+  color: var(--ink-dim);
+}
+
 /* ── Stat tiles ───────────────────────────────────── */
 
 .stats {
@@ -674,6 +746,9 @@ article figure.chart {
     gap: 0.5rem;
     font-size: 0.7rem;
   }
+  figure.chart.names .chart-row { grid-template-columns: 8.5rem 1fr 3.5rem; }
+  .cols { height: 9rem; }
+  .col-value, .cols-axis span { font-size: 0.6rem; }
 }
 
 /* ── Wide figures and comparison tables ───────────── */
